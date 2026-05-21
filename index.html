@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern Portal - Task & Project Submission</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0;
+        }
+
+        .nav-tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-tab:hover {
+            color: var(--primary);
+            background: var(--bg);
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: var(--bg);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Dashboard Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.blue { background: #eff6ff; color: #3b82f6; }
+        .stat-icon.green { background: #ecfdf5; color: #10b981; }
+        .stat-icon.orange { background: #fff7ed; color: #f59e0b; }
+        .stat-icon.purple { background: #f5f3ff; color: #8b5cf6; }
+
+        .stat-info h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stat-info p {
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 968px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+            font-size: 0.875rem;
+        }
+
+        .form-label span {
+            color: var(--danger);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* File Upload */
+        .file-drop-zone {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--bg);
+        }
+
+        .file-drop-zone:hover, .file-drop-zone.dragover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .file-drop-zone i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .file-list {
+            margin-top: 1rem;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem;
+            background: var(--bg);
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .file-item button {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Submission List */
+        .submission-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .submission-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .submission-item:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .submission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.75rem;
+        }
+
+        .submission-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .submission-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .submission-meta i {
+            margin-right: 0.25rem;
+        }
+
+        .submission-desc {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-task { background: #dbeafe; color: #1e40af; }
+        .badge-project { background: #fce7f3; color: #9d174d; }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .badge-review { background: #e0e7ff; color: #3730a3; }
+        .badge-completed { background: #d1fae5; color: #065f46; }
+        .badge-rejected { background: #fee2e2; color: #991b1b; }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: toastSlide 0.3s ease;
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error { border-left-color: var(--danger); }
+        .toast.warning { border-left-color: var(--warning); }
+
+        @keyframes toastSlide {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--border);
+        }
+
+        /* Priority Radio */
+        .priority-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .priority-option {
+            flex: 1;
+        }
+
+        .priority-option input {
+            display: none;
+        }
+
+        .priority-label {
+            display: block;
+            padding: 0.75rem;
+            text-align: center;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .priority-option input:checked + .priority-label {
+            border-color: var(--primary);
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        .priority-label.low { color: var(--success); }
+        .priority-label.medium { color: var(--warning); }
+        .priority-label.high { color: var(--danger); }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--bg);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .nav-tab {
+                padding: 0.75rem 1rem;
+                font-size: 0.875rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Detail View */
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-value {
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .attachment-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .attachment-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            color: var(--text);
+        }
+
+        .attachment-chip i {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-rocket"></i>
+                <span>Intern Portal</span>
+            </div>
+            <div class="user-info">
+                <div>
+                    <div style="font-weight: 600;">John Doe</div>
+                    <div style="font-size: 0.875rem; opacity: 0.9;">Software Engineering Intern</div>
+                </div>
+                <div class="avatar">JD</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <button class="nav-tab active" onclick="switchTab('dashboard')">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </button>
+            <button class="nav-tab" onclick="switchTab('submit')">
+                <i class="fas fa-plus-circle"></i> New Submission
+            </button>
+            <button class="nav-tab" onclick="switchTab('submissions')">
+                <i class="fas fa-list-check"></i> My Submissions
+            </button>
+            <button class="nav-tab" onclick="switchTab('projects')">
+                <i class="fas fa-folder-open"></i> Projects
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stat-pending">3</h3>
+                        <p>Pending Review</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stat-completed">12</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stat-total">18</h3>
+                        <p>Total Submissions</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stat-rate">85%</h3>
+                        <p>Approval Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-fire"></i>
+                            Recent Activity
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="recent-activity">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            Upcoming Deadlines
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="upcoming-deadlines">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Form View -->
+        <div id="submit-view" class="view-section" style="display: none;">
+            <div class="content-grid">
+                <div class="card" style="grid-column: 1 / -1;">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-plus-circle"></i>
+                            Submit New Task / Project
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <form id="submission-form" onsubmit="handleSubmit(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Submission Type <span>*</span></label>
+                                    <select class="form-select" id="type" required>
+                                        <option value="">Select type...</option>
+                                        <option value="task">Daily Task</option>
+                                        <option value="project">Project Milestone</option>
+                                        <option value="report">Weekly Report</option>
+                                        <option value="bugfix">Bug Fix</option>
+                                        <option value="feature">Feature Implementation</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Title <span>*</span></label>
+                                    <input type="text" class="form-input" id="title" placeholder="e.g., User Authentication Module" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Project/Category</label>
+                                    <select class="form-select" id="project">
+                                        <option value="">Select project...</option>
+                                        <option value="web-platform">Web Platform Redesign</option>
+                                        <option value="mobile-app">Mobile App v2.0</option>
+                                        <option value="api-gateway">API Gateway</option>
+                                        <option value="internal-tools">Internal Tools</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Due Date</label>
+                                    <input type="date" class="form-input" id="due-date">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Priority</label>
+                                <div class="priority-group">
+                                    <div class="priority-option">
+                                        <input type="radio" name="priority" id="priority-low" value="low" checked>
+                                        <label for="priority-low" class="priority-label low">
+                                            <i class="fas fa-arrow-down"></i> Low
+                                        </label>
+                                    </div>
+                                    <div class="priority-option">
+                                        <input type="radio" name="priority" id="priority-medium" value="medium">
+                                        <label for="priority-medium" class="priority-label medium">
+                                            <i class="fas fa-minus"></i> Medium
+                                        </label>
+                                    </div>
+                                    <div class="priority-option">
+                                        <input type="radio" name="priority" id="priority-high" value="high">
+                                        <label for="priority-high" class="priority-label high">
+                                            <i class="fas fa-arrow-up"></i> High
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Description <span>*</span></label>
+                                <textarea class="form-textarea" id="description" placeholder="Describe what you accomplished, challenges faced, and any notes for reviewers..." required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Key Achievements / Deliverables</label>
+                                <textarea class="form-textarea" id="achievements" placeholder="List specific deliverables, metrics, or outcomes..." style="min-height: 80px;"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Attachments</label>
+                                <div class="file-drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <div style="font-weight: 500; margin-bottom: 0.25rem;">Click to upload or drag files here</div>
+                                    <div style="font-size: 0.875rem; color: var(--text-light);">Supports PDF, DOC, ZIP, images up to 50MB</div>
+                                </div>
+                                <input type="file" id="file-input" multiple style="display: none;" onchange="handleFiles(this.files)">
+                                <div class="file-list" id="file-list"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">GitHub / Repository Link</label>
+                                <input type="url" class="form-input" id="repo-link" placeholder="https://github.com/...">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Estimated Hours Spent</label>
+                                <input type="number" class="form-input" id="hours" min="0" step="0.5" placeholder="e.g., 12.5">
+                            </div>
+
+                            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                                <button type="submit" class="btn btn-primary" id="submit-btn">
+                                    <i class="fas fa-paper-plane"></i> Submit for Review
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="saveDraft()">
+                                    <i class="fas fa-save"></i> Save as Draft
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submissions List View -->
+        <div id="submissions-view" class="view-section" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-list-check"></i>
+                        My Submissions
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="text" class="form-input" placeholder="Search submissions..." style="width: 200px;" id="search-input" onkeyup="filterSubmissions()">
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="filter-bar">
+                        <button class="filter-btn active" onclick="filterByStatus('all')">All</button>
+                        <button class="filter-btn" onclick="filterByStatus('pending')">Pending</button>
+                        <button class="filter-btn" onclick="filterByStatus('review')">In Review</button>
+                        <button class="filter-btn" onclick="filterByStatus('completed')">Completed</button>
+                        <button class="filter-btn" onclick="filterByStatus('rejected')">Rejected</button>
+                    </div>
+                    <div class="submission-list" id="submission-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects View -->
+        <div id="projects-view" class="view-section" style="display: none;">
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-folder-open"></i>
+                            Active Projects
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="projects-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-chart-pie"></i>
+                            Progress Overview
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="progress-overview">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 style="font-size: 1.25rem; font-weight: 600;">Submission Details</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-content">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+        // Data Store
+        let submissions = [
+            {
+                id: 1,
+                type: 'project',
+                title: 'User Authentication Module',
+                project: 'web-platform',
+                priority: 'high',
+                status: 'completed',
+                description: 'Implemented JWT-based authentication with refresh token rotation. Added OAuth2 support for Google and GitHub login.',
+                achievements: 'Reduced login latency by 40%, implemented 2FA, passed security audit',
+                date: '2026-05-18',
+                dueDate: '2026-05-20',
+                hours: 24,
+                files: ['auth-module.zip', 'documentation.pdf'],
+                repoLink: 'https://github.com/company/web-platform/tree/auth'
+            },
+            {
+                id: 2,
+                type: 'task',
+                title: 'API Endpoint Optimization',
+                project: 'api-gateway',
+                priority: 'medium',
+                status: 'review',
+                description: 'Optimized the user data fetching endpoint to reduce database queries from N+1 to single query using eager loading.',
+                achievements: 'Query time reduced from 450ms to 85ms',
+                date: '2026-05-20',
+                dueDate: '2026-05-22',
+                hours: 8,
+                files: ['benchmark-results.xlsx'],
+                repoLink: ''
+            },
+            {
+                id: 3,
+                type: 'feature',
+                title: 'Dark Mode Implementation',
+                project: 'mobile-app',
+                priority: 'low',
+                status: 'pending',
+                description: 'Added dark mode support across all screens with system preference detection and manual toggle.',
+                achievements: '',
+                date: '2026-05-21',
+                dueDate: '2026-05-25',
+                hours: 12,
+                files: [],
+                repoLink: ''
+            },
+            {
+                id: 4,
+                type: 'bugfix',
+                title: 'Memory Leak in Dashboard',
+                project: 'internal-tools',
+                priority: 'high',
+                status: 'completed',
+                description: 'Fixed a critical memory leak in the analytics dashboard caused by unremoved event listeners.',
+                achievements: 'Memory usage stabilized at 150MB (was growing to 2GB+)',
+                date: '2026-05-15',
+                dueDate: '2026-05-16',
+                hours: 6,
+                files: ['fix-patch.diff'],
+                repoLink: ''
+            },
+            {
+                id: 5,
+                type: 'report',
+                title: 'Week 3 Progress Report',
+                project: '',
+                priority: 'medium',
+                status: 'completed',
+                description: 'Weekly summary of completed tasks, blockers, and plans for next week.',
+                achievements: 'Completed 8/8 planned tasks',
+                date: '2026-05-14',
+                dueDate: '2026-05-14',
+                hours: 40,
+                files: ['week3-report.pdf'],
+                repoLink: ''
+            }
+        ];
+
+        let currentFilter = 'all';
+        let uploadedFiles = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSubmissions();
+            renderDashboard();
+            renderProjects();
+            setupDragDrop();
+        });
+
+        // Tab Switching
+        function switchTab(tab) {
+            document.querySelectorAll('.view-section').forEach(el => el.style.display = 'none');
+            document.getElementById(tab + '-view').style.display = 'block';
+            
+            document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+            event.target.closest('.nav-tab').classList.add('active');
+
+            if (tab === 'dashboard') renderDashboard();
+            if (tab === 'submissions') renderSubmissions();
+            if (tab === 'projects') renderProjects();
+        }
+
+        // Render Dashboard
+        function renderDashboard() {
+            const pending = submissions.filter(s => s.status === 'pending').length;
+            const completed = submissions.filter(s => s.status === 'completed').length;
+            const total = submissions.length;
+            const rate = Math.round((completed / total) * 100);
+
+            document.getElementById('stat-pending').textContent = pending;
+            document.getElementById('stat-completed').textContent = completed;
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-rate').textContent = rate + '%';
+
+            // Recent Activity
+            const recent = [...submissions].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
+            const activityHtml = recent.map(s => `
+                <div style="display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid var(--border);">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: ${getStatusColor(s.status)}20; color: ${getStatusColor(s.status)}; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas ${getStatusIcon(s.status)}"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600;">${s.title}</div>
+                        <div style="font-size: 0.875rem; color: var(--text-light);">${formatDate(s.date)} • ${getStatusLabel(s.status)}</div>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('recent-activity').innerHTML = activityHtml || '<div class="empty-state">No recent activity</div>';
+
+            // Upcoming Deadlines
+            const upcoming = submissions.filter(s => s.dueDate && new Date(s.dueDate) >= new Date() && s.status !== 'completed')
+                .sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate)).slice(0, 3);
+            
+            const deadlinesHtml = upcoming.map(s => {
+                const daysLeft = Math.ceil((new Date(s.dueDate) - new Date()) / (1000 * 60 * 60 * 24));
+                return `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border);">
+                        <div>
+                            <div style="font-weight: 600;">${s.title}</div>
+                            <div style="font-size: 0.875rem; color: var(--text-light);">${getProjectName(s.project)}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-weight: 600; color: ${daysLeft <= 2 ? 'var(--danger)' : 'var(--warning)'};">${daysLeft} days left</div>
+                            <div style="font-size: 0.75rem; color: var(--text-light);">Due ${formatDate(s.dueDate)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('upcoming-deadlines').innerHTML = deadlinesHtml || '<div class="empty-state">No upcoming deadlines</div>';
+        }
+
+        // Render Submissions
+        function renderSubmissions() {
+            const filtered = currentFilter === 'all' 
+                ? submissions 
+                : submissions.filter(s => s.status === currentFilter);
+            
+            const searchTerm = document.getElementById('search-input')?.value.toLowerCase() || '';
+            const searched = searchTerm 
+                ? filtered.filter(s => s.title.toLowerCase().includes(searchTerm) || s.description.toLowerCase().includes(searchTerm))
+                : filtered;
+
+            const list = document.getElementById('submission-list');
+            
+            if (searched.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No submissions found</h3>
+                        <p>Get started by creating your first submission</p>
+                        <button class="btn btn-primary" onclick="switchTab('submit')" style="margin-top: 1rem;">
+                            <i class="fas fa-plus"></i> New Submission
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = searched.map((s, index) => `
+                <div class="submission-item animate-fade" style="animation-delay: ${index * 0.05}s" onclick="showDetail(${s.id})">
+                    <div class="submission-header">
+                        <div>
+                            <span class="badge badge-${s.type}">${s.type}</span>
+                            <span class="badge badge-${s.status}">${s.status}</span>
+                            ${s.priority === 'high' ? '<span style="color: var(--danger); margin-left: 0.5rem;"><i class="fas fa-flag"></i></span>' : ''}
+                        </div>
+                        <div style="color: var(--text-light); font-size: 0.875rem;">
+                            <i class="far fa-clock"></i> ${formatDate(s.date)}
+                        </div>
+                    </div>
+                    <div class="submission-title">${s.title}</div>
+                    <div class="submission-meta">
+                        <span><i class="fas fa-folder"></i> ${getProjectName(s.project)}</span>
+                        <span><i class="fas fa-hourglass-half"></i> ${s.hours}h</span>
+                        ${s.dueDate ? `<span><i class="fas fa-calendar"></i> Due ${formatDate(s.dueDate)}</span>` : ''}
+                    </div>
+                    <div class="submission-desc">${s.description}</div>
+                    ${s.files.length > 0 ? `<div style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--text-light);"><i class="fas fa-paperclip"></i> ${s.files.length} attachment(s)</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Render Projects
+        function renderProjects() {
+            const projects = [
+                { id: 'web-platform', name: 'Web Platform Redesign', total: 5, completed: 3, color: '#4f46e5' },
+                { id: 'mobile-app', name: 'Mobile App v2.0', total: 4, completed: 1, color: '#06b6d4' },
+                { id: 'api-gateway', name: 'API Gateway', total: 3, completed: 2, color: '#10b981' },
+                { id: 'internal-tools', name: 'Internal Tools', total: 2, completed: 2, color: '#f59e0b' }
+            ];
+
+            const projectsHtml = projects.map(p => {
+                const progress = Math.round((p.completed / p.total) * 100);
+                return `
+                    <div style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span style="font-weight: 600;">${p.name}</span>
+                            <span style="color: var(--text-light); font-size: 0.875rem;">${p.completed}/${p.total} tasks</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%; background: ${p.color};"></div>
+                        </div>
+                        <div style="text-align: right; font-size: 0.875rem; color: var(--text-light); margin-top: 0.25rem;">${progress}% complete</div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('projects-list').innerHTML = projectsHtml;
+
+            const totalTasks = projects.reduce((a, p) => a + p.total, 0);
+            const totalCompleted = projects.reduce((a, p) => a + p.completed, 0);
+            const overallProgress = Math.round((totalCompleted / totalTasks) * 100);
+
+            document.getElementById('progress-overview').innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="position: relative; width: 150px; height: 150px; margin: 0 auto 1.5rem;">
+                        <svg viewBox="0 0 36 36" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                            <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e2e8f0" stroke-width="3" />
+                            <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--primary)" stroke-width="3" 
+                                stroke-dasharray="${overallProgress}, 100" stroke-linecap="round" />
+                        </svg>
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 1.5rem; font-weight: 700; color: var(--primary);">
+                            ${overallProgress}%
+                        </div>
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem;">Overall Progress</h3>
+                    <p style="color: var(--text-light);">You've completed ${totalCompleted} out of ${totalTasks} assigned tasks</p>
+                </div>
+            `;
+        }
+
+        // Filter Functions
+        function filterByStatus(status) {
+            currentFilter = status;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderSubmissions();
+        }
+
+        function filterSubmissions() {
+            renderSubmissions();
+        }
+
+        // Form Handling
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const btn = document.getElementById('submit-btn');
+            btn.innerHTML = '<span class="spinner"></span> Submitting...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const newSubmission = {
+                    id: submissions.length + 1,
+                    type: document.getElementById('type').value,
+                    title: document.getElementById('title').value,
+                    project: document.getElementById('project').value,
+                    priority: document.querySelector('input[name="priority"]:checked').value,
+                    status: 'pending',
+                    description: document.getElementById('description').value,
+                    achievements: document.getElementById('achievements').value,
+                    date: new Date().toISOString().split('T')[0],
+                    dueDate: document.getElementById('due-date').value,
+                    hours: document.getElementById('hours').value || 0,
+                    files: uploadedFiles.map(f => f.name),
+                    repoLink: document.getElementById('repo-link').value
+                };
+
+                submissions.unshift(newSubmission);
+                
+                // Reset form
+                document.getElementById('submission-form').reset();
+                uploadedFiles = [];
+                document.getElementById('file-list').innerHTML = '';
+                
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit for Review';
+                btn.disabled = false;
+
+                showToast('Submission created successfully!', 'success');
+                switchTab('submissions');
+                renderSubmissions();
+            }, 1500);
+        }
+
+        function saveDraft() {
+            showToast('Draft saved successfully', 'success');
+        }
+
+        // File Handling
+        function setupDragDrop() {
+            const dropZone = document.getElementById('drop-zone');
+            
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'), false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'), false);
+            });
+
+            dropZone.addEventListener('drop', handleDrop, false);
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+
+        function handleFiles(files) {
+            uploadedFiles = [...uploadedFiles, ...Array.from(files)];
+            renderFileList();
+        }
+
+        function renderFileList() {
+            const list = document.getElementById('file-list');
+            if (uploadedFiles.length === 0) {
+                list.innerHTML = '';
+                return;
+            }
+            
+            list.innerHTML = uploadedFiles.map((file, index) => `
+                <div class="file-item">
+                    <span><i class="fas fa-file" style="color: var(--primary); margin-right: 0.5rem;"></i>${file.name}</span>
+                    <button onclick="removeFile(${index})" type="button">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeFile(index) {
+            uploadedFiles.splice(index, 1);
+            renderFileList();
+        }
+
+        // Detail Modal
+        function showDetail(id) {
+            const s = submissions.find(sub => sub.id === id);
+            if (!s) return;
+
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="detail-section">
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                        <span class="badge badge-${s.type}">${s.type}</span>
+                        <span class="badge badge-${s.status}">${s.status}</span>
+                        <span class="badge" style="background: ${getPriorityColor(s.priority)}20; color: ${getPriorityColor(s.priority)};">
+                            ${s.priority} priority
+                        </span>
+                    </div>
+                    <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">${s.title}</h2>
+                    <div class="submission-meta" style="margin-bottom: 1.5rem;">
+                        <span><i class="fas fa-folder"></i> ${getProjectName(s.project)}</span>
+                        <span><i class="fas fa-calendar"></i> Submitted ${formatDate(s.date)}</span>
+                        <span><i class="fas fa-hourglass-half"></i> ${s.hours} hours</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="detail-label">Description</div>
+                    <div class="detail-value">${s.description}</div>
+                </div>
+
+                ${s.achievements ? `
+                <div class="detail-section">
+                    <div class="detail-label">Key Achievements</div>
+                    <div class="detail-value">${s.achievements}</div>
+                </div>
+                ` : ''}
+
+                <div class="detail-grid">
+                    <div class="detail-section">
+                        <div class="detail-label">Due Date</div>
+                        <div class="detail-value">${s.dueDate ? formatDate(s.dueDate) : 'No deadline'}</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-label">Repository</div>
+                        <div class="detail-value">
+                            ${s.repoLink ? `<a href="${s.repoLink}" target="_blank" style="color: var(--primary); text-decoration: none;"><i class="fab fa-github"></i> View Code</a>` : 'No link provided'}
+                        </div>
+                    </div>
+                </div>
+
+                ${s.files.length > 0 ? `
+                <div class="detail-section">
+                    <div class="detail-label">Attachments</div>
+                    <div class="attachment-list">
+                        ${s.files.map(f => `
+                            <div class="attachment-chip">
+                                <i class="fas fa-file-alt"></i>
+                                ${f}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                ` : ''}
+
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+                    <button class="btn btn-primary" onclick="showToast('Edit functionality coming soon', 'warning')">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal()">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('detail-modal').classList.remove('active');
+        }
+
+        // Toast Notifications
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle'
+            };
+            
+            toast.innerHTML = `
+                <i class="fas ${icons[type]}" style="font-size: 1.25rem; color: var(--${type === 'warning' ? 'warning' : type === 'error' ? 'danger' : 'success'});"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Helpers
+        function getStatusColor(status) {
+            const colors = {
+                pending: '#f59e0b',
+                review: '#6366f1',
+                completed: '#10b981',
+                rejected: '#ef4444'
+            };
+            return colors[status] || '#64748b';
+        }
+
+        function getStatusIcon(status) {
+            const icons = {
+                pending: 'fa-clock',
+                review: 'fa-search',
+                completed: 'fa-check',
+                rejected: 'fa-times'
+            };
+            return icons[status] || 'fa-circle';
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                pending: 'Pending Review',
+                review: 'In Review',
+                completed: 'Completed',
+                rejected: 'Rejected'
+            };
+            return labels[status] || status;
+        }
+
+        function getPriorityColor(priority) {
+            const colors = {
+                low: '#10b981',
+                medium: '#f59e0b',
+                high: '#ef4444'
+            };
+            return colors[priority] || '#64748b';
+        }
+
+        function getProjectName(projectId) {
+            const projects = {
+                'web-platform': 'Web Platform Redesign',
+                'mobile-app': 'Mobile App v2.0',
+                'api-gateway': 'API Gateway',
+                'internal-tools': 'Internal Tools',
+                'other': 'Other'
+            };
+            return projects[projectId] || 'Uncategorized';
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return 'N/A';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        // Close modal on outside click
+        document.getElementById('detail-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+    </script>
+</body>
+</html>
